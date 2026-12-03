@@ -1,0 +1,50 @@
+[
+  {
+    "id": 3,
+    "title": "Проверка гильдии",
+    "description": "чек гильдии",
+    "difficulty": 5,
+    "reward": 500,
+    "status": "выполнен"
+  },
+  {
+    "id": 4,
+    "title": "доставка пиццы",
+    "description": "очень важное задание",
+    "difficulty": 1,
+    "reward": 50,
+    "status": "выполнен"
+  },
+  {
+    "id": 5,
+    "title": "исследование исследований",
+    "description": "исследования нуждаются в исследованиях исследований",
+    "difficulty": 4,
+    "reward": 350,
+    "status": "выполнен"
+  },
+  {
+    "id": 6,
+    "title": "сбор важный ресов",
+    "description": "ну как же без них?",
+    "difficulty": 1,
+    "reward": 70,
+    "status": "выполнен"
+  },
+  {
+    "id": 7,
+    "title": "поиски чег-то там",
+    "description": "нужно исследовать и искать",
+    "difficulty": 4,
+    "reward": 300,
+    "status": "выполнен"
+  },
+  {
+    "id": 8,
+    "title": "чистить",
+    "description": "приборка важна даже в гильдии",
+    "difficulty": 3,
+    "reward": 200,
+    "status": "выполнен"
+  }
+]

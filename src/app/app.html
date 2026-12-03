@@ -1,0 +1,133 @@
+<div class="container">
+
+  <header>
+    <p>ГИЛЬДИЯ КРУТАЯ 228</p>
+    <h1>доска контрактов тута:</h1>
+    <span>выполнила: Никонова Валерия, рпо 11.1.24.3</span>
+  </header>
+
+  @if (stats) {
+    <section>
+      <h2>Статистика</h2>
+
+      <div class="stats">
+        <div>Всего: <b>{{ stats.total }}</b></div>
+        <div>Доступно: <b>{{ stats.available }}</b></div>
+        <div>В работе: <b>{{ stats.inProgress }}</b></div>
+        <div>Выполнено: <b>{{ stats.completed }}</b></div>
+        <div>Монеты: <b>{{ stats.earnedCoins }}</b></div>
+      </div>
+
+      @if (stats.highestReward) {
+        <p>САМАЯ БОЛЬШАЯ НАГРАДА ТУТ:: {{ stats.highestReward.title }} = {{ stats.highestReward.reward }} монеточек
+        </p>
+      }
+    </section>
+  }
+
+  <section>
+    <h2>НОВЫЙ:</h2>
+
+    <form (ngSubmit)="addContract()">
+      <input
+        name="title"
+        [(ngModel)]="newContract.title"
+        placeholder="Название"
+        required>
+
+      <textarea
+        name="description"
+        [(ngModel)]="newContract.description"
+        placeholder="Описание"></textarea>
+
+      <div class="form-row">
+        <label> Сложность:
+          <select name="difficulty" [(ngModel)]="newContract.difficulty">
+            @for (level of [1, 2, 3, 4, 5]; track level) {
+              <option [ngValue]="level">{{ level }}</option>}
+          </select>
+        </label>
+
+        <label> Награда
+          <input
+            type="number"
+            name="reward"
+            [(ngModel)]="newContract.reward"
+            min="1"
+            step="1"
+            required>
+        </label>
+      </div>
+
+      <button type="submit">Добавить</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Контракты</h2>
+
+    <div class="toolbar">
+      <select
+        name="status"
+        [(ngModel)]="selectedStatus"
+        (ngModelChange)="loadContracts()"
+      >
+        <option value="">Все статусы</option>
+        <option value="доступен">Доступные</option>
+        <option value="выполняется">Выполняются</option>
+        <option value="выполнен">Выполненные</option>
+      </select>
+
+      <button type="button" (click)="changeSort('difficulty')">По сложности </button>
+
+      <button type="button" (click)="changeSort('reward')"> По награде</button>
+    </div>
+
+    @if (loading) {
+      <p>Загрузка...</p>
+    } @else if (sortedContracts.length === 0) {
+      <p>Контрактов НЕТУ</p>
+    } @else {
+      <div class="contracts">
+        @for (contract of sortedContracts; track contract.id) {
+          <article class="contract">
+            <span class="status">{{ contract.status }}</span>
+            <h3>{{ contract.title }}</h3>
+            <p>{{ contract.description }}</p>
+
+            <div class="details">
+              <span>Сложность: {{ contract.difficulty }}/5</span>
+              <b>{{ contract.reward }}</b>
+            </div>
+
+            <div class="actions">
+              @if (contract.status === 'доступен') {
+                <button (click)="acceptContract(contract.id)">Принять</button>
+                <button (click)="deleteContract(contract.id)">Удалить</button>
+              }
+
+              @if (contract.status === 'выполняется') {
+                <button (click)="completeContract(contract.id)">Завершить</button>
+                <button (click)="cancelContract(contract.id)">Отменить</button>
+              }
+
+              @if (contract.status === 'выполнен') {
+                <span>ВЫПОЛНЕНО!</span>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  @if (successMessage) {
+    <p class="success">{{ successMessage }}</p>
+  }
+
+  <footer>Гильдия приключений 2026 г. Никонова Валерия, рпо 11.1.24.3. НЕКОТОРЫЕ СТИЛИ ВЗЯТЫ ИЗ ШАБЛОНОВ ИНТЕРНЕТА!! АБСОЛЮТНЫЙ ЭКСПЕРЕМЕНТ!</footer>
+</div>
